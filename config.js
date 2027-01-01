@@ -10,7 +10,7 @@ const MEMBERS = {
   "lillypotter4656" : "scorpio&PJO",
   "luna421" : "reginaldTuesday",
   "esmeraldariddle" : "aestheticsDiva",
-  "davinamalfoy16" : "pariWouldBePassword",
+  "davinamalfoy16" : "paniPuriWithKetchup",
   "albuslovegood13" : "soyaSauceChutney",
   "anshitaca" : "boredOfSnow",
   "kingash" : "suchACoolNameBro",
