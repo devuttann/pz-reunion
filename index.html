@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PZ reunion</title>
+<style>
+* { box-sizing: border-box; font-family: "Times New Roman", Times, serif; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #220c03; color: #fcddd0; font-size: 18px; height: 100vh;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#stage { position: relative; }
+canvas { display: block; image-rendering: pixelated; }
+.gate { border: 0; padding: 0 8px; background: #fcddd0; color: #220c03; }
+
+/* pixel frame: stepped corners, drawn with hard-edged shadows */
+.frame { background: #3f1602; border: 4px solid #fcddd0; margin: 8px;
+  box-shadow: 0 -8px 0 -4px #220c03, 0 8px 0 -4px #220c03, -8px 0 0 -4px #220c03,
+    8px 0 0 -4px #220c03, 0 0 0 4px #220c03; }
+button, select, input:not(.gate) { font-size: 18px; border: 3px solid #220c03; border-radius: 0;
+  padding: 6px 10px; background: #fcddd0; color: #220c03; max-width: 100%; }
+button { background: #f9c4a8; cursor: pointer; box-shadow: inset -3px -3px 0 #b8795a; }
+
+#who { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); margin: 0;
+  padding: 6px 12px; min-width: 240px; max-height: 60%; overflow: auto; z-index: 1; }
+summary { cursor: pointer; }
+ul { margin: 6px 0; padding-left: 20px; max-height: 130px; overflow: auto; }
+
+.modal { position: fixed; inset: 0; background: #220c03b0; display: flex;
+  align-items: center; justify-content: center; z-index: 3; }
+.modal > * { width: min(420px, 92vw); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+#alert { z-index: 4; }
+
+#chat { position: fixed; inset: 0; margin: auto; width: min(620px, 94vw); height: min(720px, 94dvh);
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; z-index: 2; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h2 { margin: 0; font-size: 28px; }
+.row { display: flex; gap: 8px; }
+.row > :first-child { flex: 1; min-width: 0; }
+#messages { flex: 1; min-height: 0; overflow-y: auto; background: #562004; border: 3px solid #220c03; padding: 10px; }
+.msg { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 12px; }
+.msg.mine { align-items: flex-end; }
+.name { font-weight: bold; margin-bottom: 4px; }
+.bubble { max-width: 85%; background: #fcddd0; color: #220c03; padding: 8px 12px;
+  overflow-wrap: anywhere; box-shadow: 4px 4px 0 #220c03; }
+.mine .bubble { background: #f9c4a8; }
+.quote { display: block; width: 100%; text-align: left; font-size: 16px; margin-bottom: 4px;
+  background: #e6b49a; box-shadow: none; border-width: 0 0 0 4px; }
+.replyBtn { font-size: 15px; padding: 0 8px; margin-top: 8px; }
+#replying { align-items: center; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <details id="who" class="frame" hidden>
+    <summary id="onlineCount">who's here</summary>
+    <ul id="onlineList"></ul>
+  </details>
+</div>
+
+<section id="chat" class="frame" hidden>
+  <header><h2 id="title"></h2><button id="leave">leave table</button></header>
+  <details><summary id="memberCount">at this table</summary><ul id="memberList"></ul></details>
+  <div class="row"><select id="inviteWho" aria-label="Invite a member"></select><button id="inviteBtn">invite</button></div>
+  <div id="messages"></div>
+  <div id="replying" class="row" hidden><span id="replyText"></span><button id="cancelReply">cancel</button></div>
+  <form id="composer" class="row"><input id="text" maxlength="500" autocomplete="off" placeholder="say something"><button>send</button></form>
+</section>
+
+<form id="profile" class="modal" hidden>
+  <div class="frame">
+    <label for="nick">wait what did everyone call you, btw?</label>
+    <input id="nick" maxlength="30" required>
+    <label for="pronouns">pronouns</label>
+    <select id="pronouns"><option>she/her</option><option>he/him</option><option>they/them</option><option>any pronoun works!</option></select>
+    <button>pull up a chair</button>
+  </div>
+</form>
+<div id="alert" class="modal" hidden>
+  <div class="frame"><div id="alertMsg"></div><button id="alertYes">ok</button><button id="alertNo">nah</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
