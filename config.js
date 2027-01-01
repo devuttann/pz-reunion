@@ -6,7 +6,7 @@ const MEMBERS = {
   "pal26": "almirahSnowboard",
   "death1eater": "snowflakes&cuppycakes",
   "123lucky" : "twinningWeirdo",
-  "keerthanayellow" : "tamizhanHufflepuff",
+  "keerthanayellow" : "naanOruHufflepuff",
   "lillypotter4656" : "scorpio&PJO",
   "luna421" : "reginaldTuesday",
   "esmeraldariddle" : "aestheticsDiva",
