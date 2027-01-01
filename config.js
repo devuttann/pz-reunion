@@ -39,6 +39,7 @@ const MEMBERS = {
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCcbP68xDP7ZX9lwDSpy6fMCutkITC6vc0",
   authDomain: "pz-reunion.firebaseapp.com",
+  databaseURL: "https://pz-reunion-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "pz-reunion",
   storageBucket: "pz-reunion.firebasestorage.app",
   messagingSenderId: "482671321430",
